@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПОРТФОЛИО AI-навыков | Иванов Андрей Юрьевич</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0f172a;
+            --primary-medium: #1e293b;
+            --primary-light: #334155;
+            --secondary-dark: #475569;
+            --secondary-light: #64748b;
+            --accent-start: #6366f1;
+            --accent-end: #8b5cf6;
+            --accent-light: #a78bfa;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --white: #ffffff;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --border-radius: 16px;
+            --box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.25);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #0a0f1d 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 25%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Градиентный заголовок с эффектом прозрачности текста */
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gradient-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 4.5rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: linear-gradient(45deg, var(--accent-start), var(--accent-end), #ec4899, #3b82f6);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 8s ease infinite;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subtitle {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-top: 10px;
+            background: linear-gradient(to right, var(--text-primary), var(--accent-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .divider {
+            height: 4px;
+            width: 100px;
+            background: linear-gradient(to right, var(--accent-start), var(--accent-end));
+            margin: 25px auto;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 12px;
+            background: var(--accent-light);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--accent-light);
+        }
+
+        /* Секции контента */
+        .section {
+            padding: 50px 20px;
+        }
+
+        .section-title {
+            font-size: 2.3rem;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-start), var(--accent-end));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.6rem;
+            margin: 30px 0 25px;
+            color: var(--accent-light);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-subtitle::before {
+            content: '1.1';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(45deg, var(--accent-start), var(--accent-end));
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Карточки навыков с анимацией */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .skill-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            transition: var(--transition);
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            z-index: 0;
+            transition: var(--transition);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+
+        .skill-card:hover::before {
+            top: -30%;
+            left: -30%;
+            width: 160%;
+            height: 160%;
+        }
+
+        .skill-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-card h4::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 24px;
+            background: linear-gradient(to bottom, var(--accent-start), var(--accent-end));
+            border-radius: 4px;
+            margin-right: 12px;
+        }
+
+        .skill-card ul {
+            position: relative;
+            z-index: 1;
+            padding-left: 20px;
+        }
+
+        .skill-card li {
+            margin-bottom: 12px;
+            padding-left: 10px;
+            border-left: 2px solid var(--accent-light);
+            transition: var(--transition);
+        }
+
+        .skill-card li:hover {
+            border-left-color: var(--accent-end);
+            padding-left: 15px;
+        }
+
+        /* Примеры кейсов в выделенных блоках */
+        .case-example {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.9) 0%, rgba(24, 32, 46, 0.95) 100%);
+            border: 1px solid rgba(100, 116, 139, 0.4);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            margin: 40px 0;
+            position: relative;
+            box-shadow: var(--box-shadow);
+            backdrop-filter: blur(10px);
+            border-left: 4px solid var(--accent-end);
+        }
+
+        .case-example::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 15px;
+            font-size: 8rem;
+            font-family: Georgia, serif;
+            color: rgba(139, 92, 246, 0.2);
+            line-height: 1;
+        }
+
+        .case-example h4 {
+            font-size: 1.7rem;
+            margin-bottom: 15px;
+            color: var(--accent-light);
+            display: flex;
+            align-items: center;
+        }
+
+        .case-example h4::before {
+            content: '✦';
+            margin-right: 10px;
+            font-size: 1.4rem;
+        }
+
+        .case-example p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Сетка инструментов в виде тегов */
+        .tools-section {
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin: 50px 0;
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            box-shadow: var(--box-shadow);
+        }
+
+        .tags-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+            justify-content: center;
+        }
+
+        .tag {
+            background: linear-gradient(45deg, var(--primary-medium), var(--primary-light));
+            border: 1px solid rgba(100, 116, 139, 0.4);
+            color: var(--accent-light);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            cursor: default;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            border-color: var(--accent-end);
+            background: linear-gradient(45deg, var(--accent-start), var(--accent-end));
+            color: white;
+        }
+
+        .tag::before {
+            content: '#';
+            margin-right: 5px;
+            color: var(--accent-end);
+            font-weight: bold;
+        }
+
+        /* Акцентные элементы */
+        .highlight {
+            background: linear-gradient(45deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.25));
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .accent-text {
+            color: var(--accent-light);
+            font-weight: 600;
+        }
+
+        .success-text {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        /* Адаптивный дизайн */
+        @media (max-width: 768px) {
+            .gradient-title {
+                font-size: 3.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .skill-card {
+                padding: 25px;
+            }
+            
+            .case-example {
+                padding: 25px;
+            }
+            
+            .tools-section {
+                padding: 30px 20px;
+            }
+            
+            .tag {
+                padding: 6px 16px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gradient-title {
+                font-size: 2.7rem;
+            }
+            
+            .subtitle {
+                font-size: 1.6rem;
+            }
+            
+            .header {
+                padding: 40px 15px 30px;
+            }
+            
+            .section {
+                padding: 35px 15px;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .case-example::before {
+                font-size: 6rem;
+                top: -15px;
+                left: 5px;
+            }
+            
+            .divider {
+                width: 70px;
+            }
+        }
+
+        /* Анимация появления при прокрутке */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .animate-delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .animate-delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .animate-delay-3 {
+            animation-delay: 0.6s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="gradient-title animate">ПОРТФОЛИО AI-навыков</h1>
+            <h2 class="subtitle animate animate-delay-1">Иванов Андрей Юрьевич</h2>
+            <div class="divider animate animate-delay-2"></div>
+        </header>
+
+        <section class="section">
+            <h3 class="section-title animate">Ключевые AI-навыки и практические кейсы</h3>
+            
+            <div class="skills-grid">
+                <div class="skill-card animate">
+                    <h4>Эффективная работа с нейросетями</h4>
+                    <ul>
+                        <li>Различаю <span class="highlight">ИИ, нейросети, ChatGPT</span>, умею объяснять разницу простым языком.</li>
+                        <li>Экономлю время на поиске информации: <span class="accent-text">чат-боты вместо Google</span>.</li>
+                        <li>Применяю нейросети для личной эффективности: составление диет, подбор тренировки, обучение языкам.</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-card animate animate-delay-1">
+                    <h4>AI для бизнес-задач</h4>
+                    <ul>
+                        <li>Автоматизация рутинных процессов с помощью <span class="highlight">LLM и RPA</span>.</li>
+                        <li>Создание <span class="accent-text">персонализированных решений</span> под специфику бизнеса.</li>
+                        <li>Интеграция AI-инструментов в существующие рабочие процессы.</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-card animate animate-delay-2">
+                    <h4>Генерация контента</h4>
+                    <ul>
+                        <li>Создание текстов, изображений и видео с помощью <span class="highlight">Midjourney, DALL-E, Runway</span>.</li>
+                        <li>Разработка <span class="accent-text">уникальных промптов</span> для получения качественного результата.</li>
+                        <li>Оптимизация контента для различных платформ и аудиторий.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h4 class="section-subtitle animate animate-delay-3">Практические кейсы</h4>
+            
+            <div class="case-example animate">
+                <h4>Оптимизация отдела закупок</h4>
+                <p>Оптимизировал рутинные задачи в отделе закупок, автоматизировав подбор поставщиков с помощью <span class="highlight">ChatGPT</span>. Внедрение AI-решения позволило <span class="success-text">сократить время анализа рынка на 70%</span> и повысить качество отбора поставщиков за счет обработки большего объема данных.</p>
+            </div>
+            
+            <div class="tools-section animate animate-delay-1">
+                <h3 class="section-title" style="color: var(--accent-light); margin-bottom: 25px;">Инструменты и технологии</h3>
+                <div class="tags-grid">
+                    <span class="tag">ChatGPT</span>
+                    <span class="tag">Midjourney</span>
+                    <span class="tag">Notion AI</span>
+                    <span class="tag">Claude</span>
+                    <span class="tag">GitHub Copilot</span>
+                    <span class="tag">Runway ML</span>
+                    <span class="tag">DALL-E 3</span>
+                    <span class="tag">LangChain</span>
+                    <span class="tag">Whisper</span>
+                    <span class="tag">ElevenLabs</span>
+                    <span class="tag">TensorFlow</span>
+                    <span class="tag">PyTorch</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Простая анимация при прокрутке
+        document.addEventListener('DOMContentLoaded', function() {
+            const animateElements = document.querySelectorAll('.animate');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            animateElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(element);
+            });
+            
+            // Добавление интерактивности к тегам
+            const tags = document.querySelectorAll('.tag');
+            tags.forEach(tag => {
+                tag.addEventListener('click', function() {
+                    this.classList.add('animate');
+                    setTimeout(() => {
+                        this.classList.remove('animate');
+                    }, 500);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
